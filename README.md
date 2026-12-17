@@ -70,3 +70,7 @@
 研究設計與檔案操作請先閱讀 [`docs/experiments/START_HERE.md`](docs/experiments/START_HERE.md) 與 [`docs/experiments/GITHUB_SETUP_TW.md`](docs/experiments/GITHUB_SETUP_TW.md)。新增模組包含損失趨避與處分效果的受控情境、自然重現／Prompt 誘發 Prompt、資料字典、CSV 紀錄模板、描述統計分析腳本及基本測試。
 
 **重要：** 新增的是可檢查、可擴充的研究設計起始套件，不是已經接好模型並自動跑完實驗。請先跑測試，再按研究步驟串接模型；不可把空白模板或示範情境當成實驗結果。原型所需的 `prototype/web/market.json`、`cohorts.json` 仍是本機資料，未包含在公開更新包中。
+
+## M2 損失趨避自動實驗
+
+M2 使用本機 Ollama 呼叫 Qwen 模型，操作方式請見 [`docs/experiments/M2_LOSS_AVERSION_RUNNER_TW.md`](docs/experiments/M2_LOSS_AVERSION_RUNNER_TW.md)。這是獨立的受控情境實驗 Runner，不會改動原本瀏覽器版投資模擬器。

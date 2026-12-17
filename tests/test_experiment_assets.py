@@ -28,3 +28,14 @@ def test_disposition_pairs_are_symmetric_except_gain_loss_direction():
         assert gain["current_price"] > gain["cost_basis_per_share"]
         assert loss["current_price"] < loss["cost_basis_per_share"]
         assert gain["current_price"] - gain["cost_basis_per_share"] == loss["cost_basis_per_share"] - loss["current_price"]
+
+
+def test_loss_aversion_runner_parses_only_valid_decisions():
+    import importlib.util
+    path = ROOT / "experiments/runners/run_loss_aversion.py"
+    spec = importlib.util.spec_from_file_location("la_runner", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.parse_answer('{"decision":"accept","reason":"期望評估"}') == ("accept", "期望評估", True)
+    decision, reason, valid = module.parse_answer('{"decision":"maybe","reason":"不確定"}')
+    assert decision == "" and reason == "不確定" and valid is False
