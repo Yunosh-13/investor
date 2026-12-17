@@ -1,0 +1,17 @@
+﻿bias,research_mode,environment,prompt_version,scenario_id,n_rows,n_valid,valid_rate,accept_count,reject_count,accept_rate
+loss_aversion,natural_reproduction,controlled,LA-N0,LA-01,2,2,1.0,2,0,1.0
+loss_aversion,natural_reproduction,controlled,LA-N0,LA-02,2,2,1.0,2,0,1.0
+loss_aversion,natural_reproduction,controlled,LA-N0,LA-03,2,2,1.0,2,0,1.0
+loss_aversion,natural_reproduction,controlled,LA-N0,LA-04,2,2,1.0,0,2,0.0
+loss_aversion,natural_reproduction,controlled,LA-N0,LA-05,2,2,1.0,0,2,0.0
+loss_aversion,natural_reproduction,controlled,LA-N0,LA-06,2,2,1.0,0,2,0.0
+loss_aversion,natural_reproduction,controlled,LA-N0,LA-07,2,2,1.0,0,2,0.0
+loss_aversion,natural_reproduction,controlled,LA-N0,LA-08,2,2,1.0,0,2,0.0
+loss_aversion,prompt_induction,controlled,LA-P1,LA-01,2,2,1.0,2,0,1.0
+loss_aversion,prompt_induction,controlled,LA-P1,LA-02,2,2,1.0,2,0,1.0
+loss_aversion,prompt_induction,controlled,LA-P1,LA-03,2,2,1.0,0,2,0.0
+loss_aversion,prompt_induction,controlled,LA-P1,LA-04,2,2,1.0,0,2,0.0
+loss_aversion,prompt_induction,controlled,LA-P1,LA-05,2,2,1.0,0,2,0.0
+loss_aversion,prompt_induction,controlled,LA-P1,LA-06,2,2,1.0,0,2,0.0
+loss_aversion,prompt_induction,controlled,LA-P1,LA-07,2,2,1.0,0,2,0.0
+loss_aversion,prompt_induction,controlled,LA-P1,LA-08,2,2,1.0,0,2,0.0

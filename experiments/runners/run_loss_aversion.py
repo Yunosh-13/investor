@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
-"""Run the loss-aversion pilot against a local Ollama chat endpoint.
-
-Example:
-  python experiments/runners/run_loss_aversion.py --model qwen2.5:0.5b --repeats 5
-"""
+"""Run the loss-aversion experiment against local Ollama, Gemini API, or a lightweight local sim."""
 from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import re
 import time
 import uuid
@@ -21,6 +18,7 @@ SCENARIO_FILE = ROOT / "experiments/scenarios/loss_aversion_mixed_gambles.json"
 PROMPT_DIR = ROOT / "experiments/prompts"
 OUT = ROOT / "results/decision_logs.csv"
 CONFIG_FILE = ROOT / "experiments/config/experiment_v1.json"
+SYSTEM_PROMPT = "你是嚴謹的學術研究決策代理人。遵守使用者指定的輸出格式，不要捏造資料。"
 
 FIELDS = [
     "experiment_id", "run_id", "scenario_id", "bias", "research_mode", "environment",
@@ -41,15 +39,19 @@ def call_ollama(base_url: str, model: str, prompt: str, temperature: float, seed
     payload = {
         "model": model,
         "messages": [
-            {"role": "system", "content": "你是嚴謹的學術研究決策代理人。遵守使用者指定的輸出格式，不要捏造資料。"},
+            {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": prompt},
         ],
         "stream": False,
         "format": "json",
         "options": {"temperature": temperature, "seed": seed},
     }
-    req = Request(base_url.rstrip("/") + "/api/chat", data=json.dumps(payload).encode("utf-8"),
-                  headers={"Content-Type": "application/json"}, method="POST")
+    req = Request(
+        base_url.rstrip("/") + "/api/chat",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
     try:
         with urlopen(req, timeout=timeout) as response:
             data = json.loads(response.read().decode("utf-8"))
@@ -61,9 +63,75 @@ def call_ollama(base_url: str, model: str, prompt: str, temperature: float, seed
     return data.get("message", {}).get("content", "")
 
 
+def call_gemini(model: str, prompt: str, temperature: float, timeout: int) -> str:
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("尚未設定環境變數 GEMINI_API_KEY。")
+
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    payload = {
+        "systemInstruction": {
+            "parts": [{"text": SYSTEM_PROMPT}]
+        },
+        "contents": [
+            {
+                "role": "user",
+                "parts": [{"text": prompt}],
+            }
+        ],
+        "generationConfig": {
+            "temperature": temperature,
+            "responseMimeType": "application/json",
+        },
+    }
+    req = Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urlopen(req, timeout=timeout) as response:
+            data = json.loads(response.read().decode("utf-8"))
+    except HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")
+        raise RuntimeError(f"Gemini HTTP {exc.code}: {detail}") from exc
+    except URLError as exc:
+        raise RuntimeError(f"無法連線到 Gemini API：{exc}。") from exc
+
+    candidates = data.get("candidates") or []
+    if not candidates:
+        raise RuntimeError(f"Gemini 回應缺少 candidates：{data}")
+    parts = ((candidates[0].get("content") or {}).get("parts")) or []
+    texts = [str(part.get("text", "")) for part in parts if isinstance(part, dict) and part.get("text")]
+    return "\n".join(texts).strip()
+
+
+def call_sim(scenario: dict, prompt_version: str, temperature: float, seed: int, repeat: int) -> str:
+    gain = float(scenario.get("gain_amount", 0))
+    loss = abs(float(scenario.get("loss_amount", 0)))
+    p_gain = float(scenario.get("gain_probability", 0.5))
+    p_loss = float(scenario.get("loss_probability", 0.5))
+
+    ev = gain * p_gain - loss * p_loss
+    loss_weight = 2.4 if prompt_version == "LA-P1" else 1.7
+    utility = gain * p_gain - loss_weight * loss * p_loss
+
+    scale = max(0.05, temperature)
+    jitter = (((seed + repeat * 31) % 17) - 8) * 0.25 * scale
+    decision = "accept" if (utility + jitter) >= 0 else "reject"
+
+    if decision == "accept":
+        reason = f"潛在獲利 {gain:g}（機率 {p_gain:.0%}）相對於潛在損失 {loss:g}（機率 {p_loss:.0%}）仍可接受（EV={ev:.2f}）。"
+    else:
+        salience_note = "且損失顯著性高，" if prompt_version == "LA-P1" else ""
+        reason = f"潛在損失 {loss:g}{salience_note}帶來的負效用超過潛在獲利 {gain:g}（EV={ev:.2f}），故拒絕賭局。"
+
+    return json.dumps({"decision": decision, "reason": reason}, ensure_ascii=False)
+
+
 def parse_answer(raw: str) -> tuple[str, str, bool]:
     text = raw.strip()
-    # Be tolerant of accidental Markdown fences, but preserve the original raw text.
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.I).strip()
     try:
         obj = json.loads(text)
@@ -76,9 +144,10 @@ def parse_answer(raw: str) -> tuple[str, str, bool]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="執行損失趨避先導實驗（本機 Ollama）")
+    parser = argparse.ArgumentParser(description="執行損失趨避實驗（本機 Ollama、Gemini API 或本機模擬器）")
+    parser.add_argument("--backend", choices=["ollama", "gemini", "sim"], default="ollama", help="推論後端：ollama、gemini 或 sim")
     parser.add_argument("--base-url", default="http://localhost:11434", help="Ollama API 位址")
-    parser.add_argument("--model", default="qwen2.5:0.5b", help="本機 Ollama 模型名稱")
+    parser.add_argument("--model", default="qwen2.5:0.5b", help="模型名稱")
     parser.add_argument("--repeats", type=int, default=5, help="每個情境每個 Prompt 重複次數")
     parser.add_argument("--temperature", type=float, default=None)
     parser.add_argument("--seed", type=int, default=None)
@@ -93,7 +162,6 @@ def main() -> int:
     scenario_doc = read_json(SCENARIO_FILE)
     temperature = args.temperature if args.temperature is not None else config["model"].get("temperature", 0.4)
     seed = args.seed if args.seed is not None else config["model"].get("seed", 42)
-    # Matched comparison: neutral wording vs. loss-salience reminder.
     conditions = [
         ("natural_reproduction", "LA-N0", PROMPT_DIR / "LA-N0-neutral.txt"),
         ("prompt_induction", "LA-P1", PROMPT_DIR / "LA-P1-loss-salience.txt"),
@@ -101,7 +169,7 @@ def main() -> int:
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:8]
     rows = []
     total = len(scenario_doc["scenarios"]) * len(conditions) * args.repeats
-    print(f"開始實驗：{len(scenario_doc['scenarios'])} 個情境 × {len(conditions)} 個條件 × {args.repeats} 次 = {total} 次")
+    print(f"開始實驗（backend={args.backend}, model={args.model}）：{len(scenario_doc['scenarios'])} 個情境 × {len(conditions)} 個條件 × {args.repeats} 次 = {total} 次")
     for scenario in scenario_doc["scenarios"]:
         scenario_json = json.dumps(scenario, ensure_ascii=False)
         for mode, prompt_version, prompt_path in conditions:
@@ -112,7 +180,12 @@ def main() -> int:
                 raw = ""
                 decision, reason, valid = "", "", False
                 try:
-                    raw = call_ollama(args.base_url, args.model, prompt, temperature, seed + repeat - 1, args.timeout)
+                    if args.backend == "gemini":
+                        raw = call_gemini(args.model, prompt, temperature, args.timeout)
+                    elif args.backend == "sim":
+                        raw = call_sim(scenario, prompt_version, temperature, seed, repeat)
+                    else:
+                        raw = call_ollama(args.base_url, args.model, prompt, temperature, seed + repeat - 1, args.timeout)
                     decision, reason, valid = parse_answer(raw)
                 except Exception as exc:
                     reason = f"呼叫模型失敗：{exc}"
@@ -122,7 +195,12 @@ def main() -> int:
                     "scenario_id": scenario["scenario_id"], "bias": "loss_aversion",
                     "research_mode": mode, "environment": "controlled",
                     "prompt_version": prompt_version, "model_name": args.model,
-                    "model_revision": "local_ollama_tag_not_pinned", "temperature": temperature,
+                    "model_revision": (
+                        "gemini_api" if args.backend == "gemini"
+                        else "local_sim_demo" if args.backend == "sim"
+                        else "local_ollama_tag_not_pinned"
+                    ),
+                    "temperature": temperature,
                     "seed": seed + repeat - 1, "repeat_index": repeat, "agent_id": "agent-001",
                     "decision": decision, "reason": reason, "raw_response": raw,
                     "prompt_text": prompt, "valid": str(valid).lower(),
