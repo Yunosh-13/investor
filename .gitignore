@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Sensitive, raw, downloaded or potentially licensed datasets
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.sqlite
+*.sqlite3
+*.db
+# Research outputs and local credentials
+outputs/*
+!outputs/.gitkeep
+logs/
+secrets/
+.streamlit/secrets.toml
+# Local experiment caches
+.cache/
+
+# Local five-day replay data
+/prototype/web/market.json
+/prototype/web/cohorts.json

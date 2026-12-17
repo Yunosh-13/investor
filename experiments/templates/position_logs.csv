@@ -1,0 +1,1 @@
+experiment_id,run_id,agent_id,scenario_id,decision_day,execution_day,symbol,cost_basis_method,shares_before,average_cost_before,market_price,unrealized_pnl_before,decision,sell_shares_intended,sell_shares_filled,realized_pnl_after,shares_after,cash_after,fees,tax,data_source

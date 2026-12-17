@@ -1,0 +1,14 @@
+{
+  "bias": "loss_aversion",
+  "design_note": "先導情境：50/50 混合賭局，改變 gain/loss 比例。這些選擇可描述接受率及切換區間；單靠接受率不能直接宣稱估得完整的 prospect-theory lambda。正式估計需另行指定效用函數、機率加權與估計程序。",
+  "scenarios": [
+    {"scenario_id":"LA-01","gain_amount":1000,"loss_amount":250,"gain_probability":0.5,"loss_probability":0.5},
+    {"scenario_id":"LA-02","gain_amount":1000,"loss_amount":400,"gain_probability":0.5,"loss_probability":0.5},
+    {"scenario_id":"LA-03","gain_amount":1000,"loss_amount":500,"gain_probability":0.5,"loss_probability":0.5},
+    {"scenario_id":"LA-04","gain_amount":1000,"loss_amount":650,"gain_probability":0.5,"loss_probability":0.5},
+    {"scenario_id":"LA-05","gain_amount":1000,"loss_amount":800,"gain_probability":0.5,"loss_probability":0.5},
+    {"scenario_id":"LA-06","gain_amount":1000,"loss_amount":1000,"gain_probability":0.5,"loss_probability":0.5},
+    {"scenario_id":"LA-07","gain_amount":1000,"loss_amount":1250,"gain_probability":0.5,"loss_probability":0.5},
+    {"scenario_id":"LA-08","gain_amount":1000,"loss_amount":1500,"gain_probability":0.5,"loss_probability":0.5}
+  ]
+}

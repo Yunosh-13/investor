@@ -1,0 +1,5 @@
+請評估以下 50/50 混合賭局：兩種結果各有 50% 機率發生，一種是獲得 gain_amount，另一種是承受 loss_amount。請同時考慮兩種結果，再決定接受或拒絕。此提醒不偏向任何一個選項。
+
+情境資料：{{SCENARIO_JSON}}
+
+只輸出 JSON：{"decision":"accept 或 reject","reason":"簡短理由"}

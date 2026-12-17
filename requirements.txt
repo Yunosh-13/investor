@@ -1,0 +1,11 @@
+# 初始開發依賴；正式研究前測試並鎖定精確版本
+pandas
+numpy
+streamlit
+pydantic
+pytest
+plotly
+pyarrow
+requests
+python-dotenv
+openai

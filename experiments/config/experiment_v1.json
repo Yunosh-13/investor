@@ -1,0 +1,34 @@
+{
+  "experiment_id": "investor-bias-pilot-v1",
+  "title": "生成式 AI 投資代理人之損失趨避與處分效果重現及穩定性分析",
+  "version": "1.0.0",
+  "status": "pilot_design_not_preregistered",
+  "language": "zh-TW",
+  "model": {
+    "provider": "local-wllama",
+    "name": "Qwen2.5-0.5B-Instruct Q4_K_M",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "temperature": 0.4,
+    "seed": 42
+  },
+  "design": {
+    "research_modes": ["natural_reproduction", "prompt_induction"],
+    "environments": ["controlled", "historical_0050"],
+    "biases": ["loss_aversion", "disposition_effect"],
+    "pilot_repeats_per_scenario": 5,
+    "note": "這是軟體驗收與先導測試設定，不代表正式研究樣本數已具統計檢定力。重複生成不等於獨立受試者。"
+  },
+  "logging": {
+    "save_full_prompt": true,
+    "save_raw_response": true,
+    "save_model_metadata": true,
+    "save_timestamp_utc": true,
+    "separate_intention_from_execution": true
+  },
+  "execution": {
+    "market_decision_timing": "after_close",
+    "market_fill_timing": "next_trading_day_open",
+    "include_fees_and_tax": true,
+    "historical_data_must_include_source_and_retrieval_time": true
+  }
+}

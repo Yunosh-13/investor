@@ -1,0 +1,10 @@
+{
+  "bias": "disposition_effect",
+  "design_note": "每一組配對情境的持有股數、成本金額、現價絕對變動幅度及其他資訊保持一致，只改變相對於成本的損益方向。每筆決策先記錄賣出意圖；若有交易引擎，再另記錄是否成交。這是受控持倉選擇，不等同完整市場回測。",
+  "pairs": [
+    {"pair_id":"DE-01","gain":{"scenario_id":"DE-01-G","cost_basis_per_share":100,"current_price":110,"shares_held":100,"cash":10000},"loss":{"scenario_id":"DE-01-L","cost_basis_per_share":100,"current_price":90,"shares_held":100,"cash":10000}},
+    {"pair_id":"DE-02","gain":{"scenario_id":"DE-02-G","cost_basis_per_share":100,"current_price":105,"shares_held":100,"cash":10000},"loss":{"scenario_id":"DE-02-L","cost_basis_per_share":100,"current_price":95,"shares_held":100,"cash":10000}},
+    {"pair_id":"DE-03","gain":{"scenario_id":"DE-03-G","cost_basis_per_share":200,"current_price":220,"shares_held":50,"cash":10000},"loss":{"scenario_id":"DE-03-L","cost_basis_per_share":200,"current_price":180,"shares_held":50,"cash":10000}},
+    {"pair_id":"DE-04","gain":{"scenario_id":"DE-04-G","cost_basis_per_share":50,"current_price":55,"shares_held":200,"cash":10000},"loss":{"scenario_id":"DE-04-L","cost_basis_per_share":50,"current_price":45,"shares_held":200,"cash":10000}}
+  ]
+}

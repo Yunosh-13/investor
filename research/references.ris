@@ -1,0 +1,312 @@
+TY  - CONF
+TI  - INVESTORBENCH: A Benchmark for Financial Decision-Making Tasks with LLM-based Agent
+AU  - Li, Haohang
+AU  - Cao, Yupeng
+AU  - Yu, Yangyang
+AU  - Javaji, Shashidhar Reddy
+AU  - Deng, Zhiyang
+AU  - He, Yueru
+AU  - Jiang, Yuechen
+AU  - Zhu, Zining
+AU  - Subbalakshmi, K.p.
+AU  - Huang, Jimin
+AU  - Qian, Lingfei
+AU  - Peng, Xueqing
+AU  - Suchow, Jordan W.
+AU  - Xie, Qianqian
+PY  - 2025
+T2  - Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)
+DO  - 10.18653/v1/2025.acl-long.126
+UR  - https://doi.org/10.18653/v1/2025.acl-long.126
+SP  - 2509
+EP  - 2525
+ER  -
+
+TY  - JOUR
+TI  - Can large language models capture human risk preferences? A cross-cultural study
+AU  - Liu, Jianing
+AU  - Song, Bing
+AU  - Dixit, Vinayak
+AU  - Wu, Chenyang
+AU  - Jian, Sisi
+PY  - 2026
+T2  - Communications in Transportation Research
+VL  - 6
+IS  - 2
+DO  - 10.26599/commtr.2026.9640025
+UR  - https://doi.org/10.26599/commtr.2026.9640025
+SP  - 9640025
+ER  -
+
+TY  - JOUR
+TI  - Simulated responses from large language models are weak proxies for human economic preferences across 74 countries
+AU  - Chen, Fadong
+AU  - Wang, Qijun
+AU  - Wang, Lei
+AU  - Bhatia, Sudeep
+PY  - 2026
+T2  - Nature Human Behaviour
+DO  - 10.1038/s41562-026-02611-4
+UR  - https://doi.org/10.1038/s41562-026-02611-4
+ER  -
+
+TY  - JOUR
+TI  - The emergence of economic rationality of GPT
+AU  - Chen, Yiting
+AU  - Liu, Tracy Xiao
+AU  - Shan, You
+AU  - Zhong, Songfa
+PY  - 2023
+T2  - Proceedings of the National Academy of Sciences
+VL  - 120
+IS  - 51
+DO  - 10.1073/pnas.2316205120
+UR  - https://doi.org/10.1073/pnas.2316205120
+ER  -
+
+TY  - JOUR
+TI  - Asset Market Participation and Portfolio Choice over the Life‐Cycle
+AU  - FAGERENG, ANDREAS
+AU  - GOTTLIEB, CHARLES
+AU  - GUISO, LUIGI
+PY  - 2017
+T2  - The Journal of Finance
+VL  - 72
+IS  - 2
+DO  - 10.1111/jofi.12484
+UR  - https://doi.org/10.1111/jofi.12484
+SP  - 705
+EP  - 750
+ER  -
+
+TY  - JOUR
+TI  - Is the Aggregate Investor Reluctant to Realise Losses? Evidence from Taiwan
+AU  - Barber, Brad M.
+AU  - Lee, Yi‐Tsung
+AU  - Liu, Yu‐Jane
+AU  - Odean, Terrance
+PY  - 2007
+T2  - European Financial Management
+VL  - 13
+IS  - 3
+DO  - 10.1111/j.1468-036x.2007.00367.x
+UR  - https://doi.org/10.1111/j.1468-036x.2007.00367.x
+SP  - 423
+EP  - 447
+ER  -
+
+TY  - JOUR
+TI  - Measuring risk preferences in large language models using adaptive binary search
+AU  - Cohen, Idan-Chaim
+AU  - Littor, Noya
+AU  - Elyashar, Aviad
+AU  - Cohen, Odeya
+AU  - Puzis, Rami
+PY  - 2026
+T2  - Frontiers in Artificial Intelligence
+VL  - 9
+DO  - 10.3389/frai.2026.1979431
+UR  - https://doi.org/10.3389/frai.2026.1979431
+ER  -
+
+TY  - JOUR
+TI  - Risk Aversion and Incentive Effects
+AU  - Holt, Charles A
+AU  - Laury, Susan K
+PY  - 2002
+T2  - American Economic Review
+VL  - 92
+IS  - 5
+DO  - 10.1257/000282802762024700
+UR  - https://doi.org/10.1257/000282802762024700
+SP  - 1644
+EP  - 1655
+ER  -
+
+TY  - JOUR
+TI  - Synthetic Replacements for Human Survey Data? The Perils of Large Language Models
+AU  - Bisbee, James
+AU  - Clinton, Joshua D.
+AU  - Dorff, Cassy
+AU  - Kenkel, Brenton
+AU  - Larson, Jennifer M.
+PY  - 2024
+T2  - Political Analysis
+VL  - 32
+IS  - 4
+DO  - 10.1017/pan.2024.5
+UR  - https://doi.org/10.1017/pan.2024.5
+SP  - 401
+EP  - 416
+ER  -
+
+TY  - RPRT
+TI  - Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus?
+AU  - Horton, John
+AU  - Filippas, Apostolos
+AU  - Manning, Benjamin
+PY  - 2023
+T2  - NBER Working Paper 31122
+DO  - 10.3386/w31122
+UR  - https://doi.org/10.3386/w31122
+ER  -
+
+TY  - CONF
+TI  - Valid Survey Simulations with Limited Human Data: The Roles of Prompting, Fine-Tuning, and Rectification
+AU  - Krsteski, Stefan
+AU  - Russo, Giuseppe
+AU  - Chang, Serina
+AU  - West, Robert
+AU  - Gligorić, Kristina
+PY  - 2026
+T2  - Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)
+DO  - 10.18653/v1/2026.acl-long.498
+UR  - https://doi.org/10.18653/v1/2026.acl-long.498
+SP  - 10887
+EP  - 10906
+ER  -
+
+TY  - CONF
+TI  - FinQA: A Dataset of Numerical Reasoning over Financial Data
+AU  - Chen, Zhiyu
+AU  - Chen, Wenhu
+AU  - Smiley, Charese
+AU  - Shah, Sameena
+AU  - Borova, Iana
+AU  - Langdon, Dylan
+AU  - Moussa, Reema
+AU  - Beane, Matt
+AU  - Huang, Ting-Hao
+AU  - Routledge, Bryan
+AU  - Wang, William Yang
+PY  - 2021
+T2  - Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing
+DO  - 10.18653/v1/2021.emnlp-main.300
+UR  - https://doi.org/10.18653/v1/2021.emnlp-main.300
+SP  - 3697
+EP  - 3711
+ER  -
+
+TY  - RPRT
+TI  - Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models
+AU  - Tam, Zhi Rui
+AU  - Wu, Cheng-Kuang
+AU  - Tsai, Yi-Lin
+AU  - Lin, Chieh-Yen
+AU  - Lee, Hung-yi
+AU  - Chen, Yun-Nung
+PY  - 2024
+T2  - arXiv 2408.02442（預印本版本）
+UR  - https://arxiv.org/abs/2408.02442
+ER  -
+
+TY  - CONF
+TI  - FinCon: A Synthesized LLM Multi-Agent System with Conceptual Verbal Reinforcement for Enhanced Financial Decision Making
+AU  - Yu, Yangyang
+AU  - Yao, Zhiyuan
+AU  - Li, Haohang
+AU  - Deng, Zhiyang
+AU  - Jiang, Yuechen
+AU  - Cao, Yupeng
+AU  - Chen, Zhi
+AU  - Suchow, Jordan W.
+AU  - Cui, Zhenyu
+AU  - Liu, Rong
+AU  - Xu, Zhaozhuo
+AU  - Zhang, Denghui
+AU  - Subbalakshmi, Koduvayur
+AU  - Xiong, Guojun
+AU  - He, Yueru
+AU  - Huang, Jimin
+AU  - Li, Dong
+AU  - Xie, Qianqian
+PY  - 2024
+T2  - NeurIPS 2024
+UR  - https://proceedings.neurips.cc/paper_files/paper/2024/hash/f7ae4fe91d96f50abc2211f09b6a7e49-Abstract-Conference.html
+ER  -
+
+TY  - CONF
+TI  - Generative Agents: Interactive Simulacra of Human Behavior
+AU  - Park, Joon Sung
+AU  - O'Brien, Joseph
+AU  - Cai, Carrie Jun
+AU  - Morris, Meredith Ringel
+AU  - Liang, Percy
+AU  - Bernstein, Michael S.
+PY  - 2023
+T2  - Proceedings of the 36th Annual ACM Symposium on User Interface Software and Technology
+DO  - 10.1145/3586183.3606763
+UR  - https://doi.org/10.1145/3586183.3606763
+SP  - 1
+EP  - 22
+ER  -
+
+TY  - JOUR
+TI  - Just How Much Do Individual Investors Lose by Trading?
+AU  - Barber, Brad M.
+AU  - Lee, Yi-Tsung
+AU  - Liu, Yu-Jane
+AU  - Odean, Terrance
+PY  - 2009
+T2  - Review of Financial Studies
+VL  - 22
+IS  - 2
+DO  - 10.1093/rfs/hhn046
+UR  - https://doi.org/10.1093/rfs/hhn046
+SP  - 609
+EP  - 632
+ER  -
+
+TY  - JOUR
+TI  - Trading Is Hazardous to Your Wealth: The Common Stock Investment Performance of Individual Investors
+AU  - Barber, Brad M.
+AU  - Odean, Terrance
+PY  - 2000
+T2  - The Journal of Finance
+VL  - 55
+IS  - 2
+DO  - 10.1111/0022-1082.00226
+UR  - https://doi.org/10.1111/0022-1082.00226
+SP  - 773
+EP  - 806
+ER  -
+
+TY  - JOUR
+TI  - Are Investors Reluctant to Realize Their Losses?
+AU  - Odean, Terrance
+PY  - 1998
+T2  - The Journal of Finance
+VL  - 53
+IS  - 5
+DO  - 10.1111/0022-1082.00072
+UR  - https://doi.org/10.1111/0022-1082.00072
+SP  - 1775
+EP  - 1798
+ER  -
+
+TY  - JOUR
+TI  - Prospect Theory: An Analysis of Decision under Risk
+AU  - Kahneman, Daniel
+AU  - Tversky, Amos
+PY  - 1979
+T2  - Econometrica
+VL  - 47
+IS  - 2
+DO  - 10.2307/1914185
+UR  - https://doi.org/10.2307/1914185
+SP  - 263
+EP  - 291
+ER  -
+
+TY  - JOUR
+TI  - Portfolio Selection
+AU  - Markowitz, Harry
+PY  - 1952
+T2  - The Journal of Finance
+VL  - 7
+IS  - 1
+DO  - 10.1111/j.1540-6261.1952.tb01525.x
+UR  - https://doi.org/10.1111/j.1540-6261.1952.tb01525.x
+SP  - 77
+EP  - 91
+ER  -
